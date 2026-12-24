@@ -1,90 +1,85 @@
+import random
 import streamlit as st
+from theme import GENZ_COPY, apply_theme
 
-st.set_page_config(
-    page_title="FitCheck AI",
-    layout="wide",
+apply_theme("FitCheck AI")
+
+if "profile_posts" not in st.session_state:
+    st.session_state.profile_posts = []
+
+st.markdown(f'<span class="pill">{GENZ_COPY["brand_tag"]}</span>', unsafe_allow_html=True)
+st.markdown(f"# {GENZ_COPY['greeting']}")
+st.markdown(
+    '<p class="muted">Pakistan-only stores, men & women fits, zero gatekeeping.</p>',
+    unsafe_allow_html=True,
 )
 
 st.markdown(
-    """
-    <style>
-        .stApp {
-            background-color: #FAF7F2;
-            color: #1A1A1A;
-        }
-        .brand-title {
-            font-size: 2.8rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.25rem;
-        }
-        .brand-subtitle {
-            font-size: 1rem;
-            color: #5C5346;
-            margin-bottom: 2rem;
-        }
-        .card {
-            background-color: #FFFFFF;
-            border: 1px solid #E6DFD5;
-            border-radius: 10px;
-            padding: 1.25rem;
-        }
-        .card-title {
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 0.4rem;
-        }
-        .card-copy {
-            color: #5C5346;
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-    </style>
+    f"""
+    <div class="hero-card">
+        <div class="editorial-serif" style="font-size: 2rem; color: #FAF7F2; margin-bottom: 0.4rem;">
+            Tomorrow's fit is already figured out.
+        </div>
+        <div style="color: #E8D8C4; font-size: 0.95rem;">
+            Check your closet first, then pull missing pieces from Sapphire, Khaadi, Gul Ahmed, Outfitters, Breakout, or J.
+        </div>
+    </div>
     """,
     unsafe_allow_html=True,
 )
 
-st.markdown('<div class="brand-title">FitCheck AI</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="brand-subtitle">Wardrobe intelligence, occasion styling, and Pakistani retail discovery.</div>',
-    unsafe_allow_html=True,
-)
+st.write("")
+left, right = st.columns([1.15, 1], gap="large")
 
-col1, col2, col3 = st.columns(3)
+with left:
+    st.markdown('<div class="surface-card">', unsafe_allow_html=True)
+    st.markdown(f"### {GENZ_COPY['mirror_title']}")
+    st.markdown(f'<p class="muted">{GENZ_COPY["mirror_sub"]}</p>', unsafe_allow_html=True)
 
-with col1:
-    st.markdown(
-        """
-        <div class="card">
-            <div class="card-title">My Wardrobe</div>
-            <div class="card-copy">Upload garments and store auto-detected category, color, and style metadata.</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    uploaded_fit = st.file_uploader(
+        "Upload mirror pic",
+        type=["png", "jpg", "jpeg", "webp"],
+        label_visibility="collapsed",
+    )
+    caption = st.text_input("Caption", placeholder="e.g. uni fit, lowkey obsessed")
+    vibe = st.selectbox(
+        "Vibe check",
+        ["Clean girl", "Old money", "Desi streetwear", "Quiet luxury", "Soft launch"],
     )
 
-with col2:
-    st.markdown(
-        """
-        <div class="card">
-            <div class="card-title">AI Stylist</div>
-            <div class="card-copy">Generate outfits for tomorrow's occasion, weather, and budget with explanations.</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    if uploaded_fit is not None:
+        st.image(uploaded_fit, use_container_width=True)
+        hype = random.choice(GENZ_COPY["hype_lines"])
+        st.markdown(f"**AI Verdict:** {hype}")
 
-with col3:
-    st.markdown(
-        """
-        <div class="card">
-            <div class="card-title">Shop</div>
-            <div class="card-copy">Match missing pieces against Pakistani retailers including Sapphire, Khaadi, and J.</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        if st.button(GENZ_COPY["post_btn"]):
+            st.session_state.profile_posts.insert(
+                0,
+                {
+                    "image": uploaded_fit.getvalue(),
+                    "caption": caption.strip() or "No caption, just vibes.",
+                    "vibe": vibe,
+                    "hype": hype,
+                },
+            )
+            st.success("Posted to your profile. Check Profile tab.")
+    else:
+        st.info("Upload a mirror photo to trigger the AI hype check.")
+    st.markdown("</div>", unsafe_allow_html=True)
 
-st.divider()
-st.subheader("Navigation")
-st.write("Use the left sidebar to switch between My Wardrobe, AI Stylist, StyleMatch, Shop, and Profile.")
+with right:
+    st.markdown('<div class="surface-card">', unsafe_allow_html=True)
+    st.markdown("### Quick Routes")
+    st.write("- **My Wardrobe:** Auto-tag your rotation.")
+    st.write("- **AI Stylist:** Occasion fits + why they hit.")
+    st.write("- **StyleMatch:** Pinterest boards to closet picks.")
+    st.write("- **Shop:** PKR price checks across PK brands.")
+    st.write("- **Profile:** Your posted fits & saved looks.")
+    st.divider()
+    st.markdown("### Posted Fits")
+    st.caption(f"{len(st.session_state.profile_posts)} live on profile")
+    for post in st.session_state.profile_posts[:2]:
+        st.image(post["image"], use_container_width=True)
+        st.write(f"**{post['vibe']}** — {post['caption']}")
+        st.caption(post["hype"])
+    st.markdown("</div>", unsafe_allow_html=True)
