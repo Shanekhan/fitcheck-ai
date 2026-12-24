@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Old Money",
+    "vibe_note": "Clean tailoring, muted neutrals, zero loud logos.",
+    "key_colors": ["Cream", "Navy", "Beige", "Burgundy"],
+    "target_categories": ["Blazer", "Shirt", "Trousers", "Loafers"]
+  },
+  {
+    "name": "Quiet Luxury",
+    "vibe_note": "Texture over flash, monochrome layers, sharp silhouettes.",
+    "key_colors": ["Sand", "Charcoal", "Off-White", "Taupe"],
+    "target_categories": ["Knit Top", "Straight Trousers", "Trench", "Minimal Bag"]
+  },
+  {
+    "name": "Traditional Pakistani",
+    "vibe_note": "Classic cuts, rich embroidery, timeless festive balance.",
+    "key_colors": ["Burgundy", "Maroon", "Gold", "Ivory"],
+    "target_categories": ["Kurta", "Shalwar Kameez", "Dupatta", "Waistcoat"]
+  },
+  {
+    "name": "Eastern Fusion",
+    "vibe_note": "Kurti or waistcoat paired with denim, sneakers, or structured bags.",
+    "key_colors": ["Rust", "Cream", "Indigo", "Black"],
+    "target_categories": ["Kurti", "Jeans", "Jacket", "Loafers"]
+  },
+  {
+    "name": "Streetwear",
+    "vibe_note": "Boxy proportions, graphic layers, everyday utility.",
+    "key_colors": ["Black", "Slate", "Bone", "Oxblood"],
+    "target_categories": ["Tee", "Cargo Pants", "Overshirt", "Sneakers"]
+  }
+]
